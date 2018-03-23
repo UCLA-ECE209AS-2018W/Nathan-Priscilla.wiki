@@ -85,8 +85,47 @@ Files config_cam_attack.ini (left) and config_attack.ini (right)
 
 In the configuration files, users can toggle which attacks on specific sensors to activate and set their respective parameters. Parameters in the camera configuration file are organized by type of attack on the camera, and parameters in the measurement/time configuration file are arranged by type of agent. The option also exists to toggle whether mean and variance parameters for additive gaussian noise and additive gaussian attack are common across all types of agents. 
 
-Results and Analysis
+<h1>Results and Analysis</h1>
 The framework was tested on the Conditional Imitation Learning algorithm in "Town 1", one of the simulator's environments. As the CIL algorithm achieved an 88% route completion rate in Town 1, it was safe to conclude that this algorithm and testbed combination provided appropriate conditions in which SecureCARLA could launch attacks with confidence that incorrect vehicle behavior would be an effect of the attacks and not a subpar algorithm. In Town 1, the vehicle turns right twice and stops at 3 traffic lights. With the number of vehicles and pedestrians adjustable in CARLA's main configuration file, the player's interaction with traffic lights, vehicles, and pedestrians while under attack can be assessed.
 
 Because the simulated sensor measurements are not used as inputs in CIL, they are untested and are left for future work, particularly for the Secure State Estimation algorithm. Rather, this results section will focus on the effects of the time-based attacks and camera attacks.
 
+Image 10
+Town 1. 
+
+<h2>Time-Based Attack Results</h2>
+Adding a time delay by buffering incoming sensor data and measurements delays the response time of the player. This causes the player vehicle to swerve left and right especially after making turns, but this swerving is noticeable even when traveling in a straight line. A delay of 5 frames introduces slight instability to the system but causes no collisions, while a delay of 10 frames makes it difficult for the player to decelerate sufficiently to avoid other vehicles and pedestrians and causes the player to miss turns. A delay of 15 or more frames nearly guarantees that the player will always swerve off the road even while traveling in a straight line.
+
+Swapping measurement frames from a buffer increases the stochasticity of the control outputs. This is expected, as the control decisions do not consider any long-term measurement data. Thus, swapping measurement frames adds spikes to the data and subsequently to the control output as well. This is most evident when the player vehicle is unable to smoothly decelerate when approaching a stopped vehicle directly ahead. Such an effect is noticeable even with a 10-frame buffer, as a stored frame may reside in the buffer for longer than 10 frames before it is swapped out, due to the random selection of frames to be swapped out.
+
+<h2>Camera Attack Results</h2>
+The attack type and observed effect on the system are listed below:
+
+* Internal attacks 
+   * Lens distortion (swirl): caused the vehicle to swerve and crash
+   * Gaussian noise: had no effect or completely disabled the car
+   * Flip/mirror: caused the car to veer right and crash immediately
+* External attacks
+   * Laser: caused the car to drift into the opposite lane and crash
+   * Sticker/block: had no effect or completely disabled the car
+   * Blur: caused the car to crash
+   * Lens distortion (fisheye): caused the vehicle to crash 
+   * Colour Filter: caused the vehicle to crash
+
+Imagesssssssss
+
+Image order left to right, top to bottom: Swirl attack, noise attack, flip attack, laser attack, sticker attack, blur attack, fisheye lens attack, color attack
+
+<h1>Demonstration Video</h1>
+The laser attack is demonstrated in the video below
+<iframe width="560" height="315" src="https://www.youtube.com/embed/PujuPDkvIeo" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+<h1>Future Work</h1>
+
+This current SecureCARLA framework has thus far only been tested in normal daylight conditions. This framework would need to be tested under non-ideal conditions such as in rain and in low-light conditions to reveal more about sensor and control behavior to better implement defenses against the attacks developed in this project. As the camera attacks focus solely on the final scene, attacks on depth map and semantic segmentation camera views can also be developed. At the time of writing, CARLA had just recently added a LIDAR sensor which is a major step towards more accurate simulation of a self driving vehicle. Addition of the LIDAR and other new sensors would necessitate new attacks to be developed. With SecureCARLA, a user can easily integrate attacks for new sensors in the system by defining a new SecureCARLA function and adding relevant sections in the configuration files. The ultimate goal would be for SecureCARLA to serve not just as a framework for customizing and launching attacks, but to also be a framework for defenses against these attacks and thus be an end-to-end testbed for security research on self-driving cars.
+
+<h1>References</h1>
+[1] Lanctot, R., 2017. Accelerating the Future: The Economic Impact of the Emerging Passenger Economy. Strategy Analytics, p.5.
+[2] Codevilla, F., Müller, M., Dosovitskiy, A., López, A. and Koltun, V., 2017. End-to-end driving via conditional imitation learning. arXiv preprint arXiv:1710.02410.
+[3] Dosovitskiy, A., Ros, G., Codevilla, F., López, A. and Koltun, V., 2017. CARLA: An open urban driving simulator. arXiv preprint arXiv:1711.03938.
+[4] http://tesla.com/autopilot
