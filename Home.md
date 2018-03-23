@@ -1,6 +1,7 @@
-Welcome to the Nathan-Priscilla wiki!
-<title>SecureCARLA</title>
-<h1>Abstract</h1>
-Secure CARLA is a security framework built on the CARLA simulator specifically for autonomous vehicles. It enables researchers to define a variety of attacks on the vehicle sensors, observe the effects of these attack and implement defense strategies to mitigate their effects.<br>
-<h1>Introduction</h1>
-Technological, research and commercial industries are abuzz with prospect of  autonomous vehicles becoming a reality and dozens of entities are scrambling to grab a piece of the pie and establish themselves as dominant players in what is speculated to be a multi-trillion dollar industry[1]. This incredibly competitive atmosphere is not conducive to fostering a  security conscious industry as many entities will be pressured into cutting corners. Compromised vehicles could cause significant damage not only to the passengers of the vehicle but outsiders as well.  As such the security community need to make it their goal to provide effective solutions and tools to assist with securing autonomous vehicles against malicious agents. This project takes the first step towards accomplishing that goal.<br>
+<h1>SecureCARLA</h1>
+<h2>Abstract</h2>
+Secure CARLA is a security framework built on the CARLA simulator specifically for autonomous vehicles. It enables researchers to define a variety of attacks on the vehicle sensors, observe the effects of these attack and implement defense strategies to mitigate their effects.
+<h2>Introduction</h2>
+Technological, research and commercial industries are abuzz with prospect of  autonomous vehicles becoming a reality and dozens of entities are scrambling to grab a piece of the pie and establish themselves as dominant players in what is speculated to be a multi-trillion dollar industry[1]. This incredibly competitive atmosphere is not conducive to fostering a  security conscious industry as many entities will be pressured into cutting corners. Compromised vehicles could cause significant damage not only to the passengers of the vehicle but outsiders as well.  As such the security community need to make it their goal to provide effective solutions and tools to assist with securing autonomous vehicles against malicious agents. This project takes the first step towards accomplishing that goal.
+<h2>CARLA Simulator</h2>
+![](https://lh3.googleusercontent.com/_bvk2u1EKlITN1RISUX8VOa1-llgL_Bqp55aZjw_Gt2REb_WLAcCiqJGd8vBAo3i1n8sTkb6hSi_59O3iyGU8cldt8Y9m3EJxnucXDoeN5I4X6JzhvA=w1175)
