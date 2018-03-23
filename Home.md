@@ -8,7 +8,7 @@ Technological, research and commercial industries are abuzz with prospect of  au
 
 The CARLA simulator is a realistic driving simulator aimed at the self driving car industry. It consists of a Unreal Engine based server which provides the graphics and driving environment and a Python client that connects to the server to receive metrics and statistics and provide controls based on the measured data. The driving environment consists of one "player," which is the vehicle being driven by the client, and "agents," which are a configurable number of vehicles and pedestrians and a fixed number of traffic lights and speed signs set by the game environment on the server. The movements of the vehicles and pedestrians are automated by the game engine running on the server.   There are 2 different towns and 14 weather presets to choose from to set up the driving environment. It is possible to customize the graphics and objects in the driving environment and recompile the server. The framework developed for this project, however, focuses on the Python client and provides a way for researchers to simulate and customize attacks to the driver's camera, distance sensors, and speed measurements of vehicles in the vicinity.  A view of the system architecture is shown below:
 
-<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/image/2.jpg"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/2.jpg"/>
 CARLA system Architecture
 
 <h2>Sensor Data</h2>
