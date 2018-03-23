@@ -4,7 +4,7 @@ Secure CARLA is a security framework built on the CARLA simulator specifically f
 <h2>Introduction</h2>
 Technological, research and commercial industries are abuzz with prospect of  autonomous vehicles becoming a reality and dozens of entities are scrambling to grab a piece of the pie and establish themselves as dominant players in what is speculated to be a multi-trillion dollar industry[1]. This incredibly competitive atmosphere is not conducive to fostering a  security conscious industry as many entities will be pressured into cutting corners. Compromised vehicles could cause significant damage not only to the passengers of the vehicle but outsiders as well.  As such the security community need to make it their goal to provide effective solutions and tools to assist with securing autonomous vehicles against malicious agents. This project takes the first step towards accomplishing that goal.
 <h2>CARLA Simulator</h2>
-<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/image/1.jpg"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/1.jpg"/>
 
 The CARLA simulator is a realistic driving simulator aimed at the self driving car industry. It consists of a Unreal Engine based server which provides the graphics and driving environment and a Python client that connects to the server to receive metrics and statistics and provide controls based on the measured data. The driving environment consists of one "player," which is the vehicle being driven by the client, and "agents," which are a configurable number of vehicles and pedestrians and a fixed number of traffic lights and speed signs set by the game environment on the server. The movements of the vehicles and pedestrians are automated by the game engine running on the server.   There are 2 different towns and 14 weather presets to choose from to set up the driving environment. It is possible to customize the graphics and objects in the driving environment and recompile the server. The framework developed for this project, however, focuses on the Python client and provides a way for researchers to simulate and customize attacks to the driver's camera, distance sensors, and speed measurements of vehicles in the vicinity.  A view of the system architecture is shown below:
 
@@ -14,17 +14,17 @@ CARLA system Architecture
 <h2>Sensor Data</h2>
 The sensing capability on the CARLA simulator is still very limited since the system is still in its infancy. The primary sensor is a camera from which three sensing modalities are derived, the final scene, a depth map and semantic segmentation. The image below shows all three modalities:
 
-<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/image/3.jpg"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/3.jpg"/>
 Three sensor modalities: final scene, depth map and semantic segmentation
 
 <h2>Measurement Data</h2>
 In tandem to the sensor data that is sent to the controller, the server also sends ground truth measurements of the player and non-player-agents in the environment to the client. The hierarchy of the measurement data for non-player-agents is shown below:
 
-<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/image/4.jpg"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/4.jpg"/>
 
 The pose of all object is stored within the transform object. The box extent and speed are specific to pedestrians and vehicles where as state information is specific to traffic lights and speed limit signs. The measurement data for the player is shown below:
 
-<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/image/5.jpg"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/5.jpg"/>
 
 Similar to the previous hierarchy the player has a pose and box extend as well as a speed and acceleration value. Furthermore other metrics are given about the player such as the number of collision it has had with people, vehicles and other object as well as the intersection of the vehicle with the opposite lane and the sidewalk. These measurements are useful for quantifying the quality of the self driving controller.
 
@@ -34,11 +34,11 @@ The framework's Secure Carla Python module reads parameters from a configuration
 <h2>Secure CARLA Architecture</h2>
 The image below shows where the Secure CARLA system was placed in context to the original architecture:
 
-<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/image/6.png"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/6.png"/>
 
 A more detailed description of Secure CARLA is shown below
 
-<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/image/7.png"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/7.png"/>
 
 A configuration file flag determines whether  the attack type is predefined or if it is a generic attack. If the predefined attack option is chosen the configuration file parameters determine the attack specifics. The attacked data can be visualized once it has been manipulated for  verification and furthermore the data is saved to a CSV file for post process evaluation. The defense framework in part of both Secure CARLA and the controller since some controllers implement defensive control actions whereby the defense an control are closely coupled. 
 
@@ -61,7 +61,7 @@ The CIL main function creates a CarlaClient object to handle all communication w
 
 In an autonomous driving system, drivers and objects in the environment are associated with a state, such as location and orientation in the environment, and a set of measurements such as camera view, speed, acceleration, and distance. Ground truth values of player and agent states and the player's camera view in the CARLA simulator are readily available as they are sent from the server to the client for the control algorithms running on the client side. Since the current version of CARLA only provides a camera and no distance sensors, euclidean distances from the player to each agent in the environment are inferred from the ground truth coordinates of each of the objects. Speed observations of vehicles and pedestrians are typically computed from relative speeds between them and the observer. However, since true speeds are already provided by the graphics engine, it was more practical to implement the attacks on these ground truth values as opposed to calculated values. In particular, the system allows a user to define the number of distance sensors on the car as well as the maximum range and field of view of the sensors. The image below is a appropriate description of the setup:
 
-<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/image/8.png"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/8.png"/>
 Graphical description of the distance sensor setup [4]
 
 Attacks are launched against the aforementioned measurement values during each frame of data read from the server. Attacks on a measurement  m, either a distance, speed, or accelerometer reading, consist of two additive gaussian variables, gaussian random noise n and an attack a, also defined by a gaussian distribution:
@@ -80,7 +80,7 @@ The camera data stream was also attacked. Two broad categories of attacks were i
 
 <h2>Configuration Files</h2>
 
-<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/image/9.png"/> <img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/image/10.png"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/9.png"/> <img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/10.png"/>
 Files config_cam_attack.ini (left) and config_attack.ini (right)
 
 In the configuration files, users can toggle which attacks on specific sensors to activate and set their respective parameters. Parameters in the camera configuration file are organized by type of attack on the camera, and parameters in the measurement/time configuration file are arranged by type of agent. The option also exists to toggle whether mean and variance parameters for additive gaussian noise and additive gaussian attack are common across all types of agents. 
