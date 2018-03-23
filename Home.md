@@ -31,7 +31,7 @@ Similar to the previous hierarchy the player has a pose and box extend as well a
 The framework's Secure Carla Python module reads parameters from a configuration file and injects customizable man-in-the-middle attacks on the different sensors of the vehicle. The attacks are tested against the  conditional imitation learning (CIL) autonomous driving model provided by the creators of CARLA. [2] Unlike typical end-to-end imitation learning models which learn driving policy strictly by imitating an expert, this conditional model also takes in high-level command input. The inputs into the system consist of an image, a vector of measurements, and a command (follow the road, turn left/right, go straight at the intersection). The system outputs an action such as acceleration and steering angle.  The image is processed by a module consisting of 8 convolutional and 2 fully connected layers, then is later processed alongside the measurement and command vectors to produce an action.
 
 <h1>Methodology</h1>
-<h2>Secure CARLA Architecture<h2>
+<h2>Secure CARLA Architecture</h2>
 The image below shows where the Secure CARLA system was placed in context to the original architecture:
 
 Image 6
