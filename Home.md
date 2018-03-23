@@ -80,8 +80,10 @@ The camera data stream was also attacked. Two broad categories of attacks were i
 
 <h2>Configuration Files</h2>
 
-<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/9.png"> <img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/10.png"/>
-Files config_cam_attack.ini (left) and config_attack.ini (right)
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/9.png"/> 
+config_cam_attack.ini (left)
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/10.png"/>
+config_attack.ini (right)
 
 In the configuration files, users can toggle which attacks on specific sensors to activate and set their respective parameters. Parameters in the camera configuration file are organized by type of attack on the camera, and parameters in the measurement/time configuration file are arranged by type of agent. The option also exists to toggle whether mean and variance parameters for additive gaussian noise and additive gaussian attack are common across all types of agents. 
 
@@ -90,7 +92,7 @@ The framework was tested on the Conditional Imitation Learning algorithm in "Tow
 
 Because the simulated sensor measurements are not used as inputs in CIL, they are untested and are left for future work, particularly for the Secure State Estimation algorithm. Rather, this results section will focus on the effects of the time-based attacks and camera attacks.
 
-<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/image/10.png"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/11.png"/>
 Town 1. 
 
 <h2>Time-Based Attack Results</h2>
@@ -112,14 +114,21 @@ The attack type and observed effect on the system are listed below:
    * Lens distortion (fisheye): caused the vehicle to crash 
    * Colour Filter: caused the vehicle to crash
 
-Imagesssssssss
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/12.png"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/13.png"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/14.png"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/15.png"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/16.png"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/17.png"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/18.png"/>
+<img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/19.png"/>
 
-Image order left to right, top to bottom: Swirl attack, noise attack, flip attack, laser attack, sticker attack, blur attack, fisheye lens attack, color attack
+Image order top to bottom: Swirl attack, noise attack, flip attack, laser attack, sticker attack, blur attack, fisheye lens attack, color attack
 
 <h1>Demonstration Video</h1>
 The laser attack is demonstrated in the video below
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/PujuPDkvIeo" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+[Demo](https://www.youtube.com/embed/PujuPDkvIeo)
 
 <h1>Future Work</h1>
 
