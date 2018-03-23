@@ -81,9 +81,9 @@ The camera data stream was also attacked. Two broad categories of attacks were i
 <h2>Configuration Files</h2>
 
 <img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/9.png"/> 
-config_cam_attack.ini (left)
+<br>config_cam_attack.ini (left)
 <img src="https://github.com/UCLA-ECE209AS-2018W/Nathan-Priscilla/blob/master/images/10.png"/>
-config_attack.ini (right)
+<br>config_attack.ini (right)
 
 In the configuration files, users can toggle which attacks on specific sensors to activate and set their respective parameters. Parameters in the camera configuration file are organized by type of attack on the camera, and parameters in the measurement/time configuration file are arranged by type of agent. The option also exists to toggle whether mean and variance parameters for additive gaussian noise and additive gaussian attack are common across all types of agents. 
 
