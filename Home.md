@@ -127,6 +127,9 @@ This current SecureCARLA framework has thus far only been tested in normal dayli
 
 <h1>References</h1>
 [1] Lanctot, R., 2017. Accelerating the Future: The Economic Impact of the Emerging Passenger Economy. Strategy Analytics, p.5.
+
 [2] Codevilla, F., Müller, M., Dosovitskiy, A., López, A. and Koltun, V., 2017. End-to-end driving via conditional imitation learning. arXiv preprint arXiv:1710.02410.
+
 [3] Dosovitskiy, A., Ros, G., Codevilla, F., López, A. and Koltun, V., 2017. CARLA: An open urban driving simulator. arXiv preprint arXiv:1711.03938.
+
 [4] http://tesla.com/autopilot
